@@ -26,6 +26,7 @@ The following migrations have already been applied to project `bumveqjwrzqsnaaxo
 - `20261204000100_accounts_and_ledger.sql`
 - `20261204000200_revoke_public_rls_auto_enable.sql`
 - `20261204000300_customer_auth_profile_maintenance.sql`
+- `20261204000400_restrict_customer_account_product.sql`
 
 Do not re-run these migrations manually against the same database. Review the migration history before any further schema change.
 
