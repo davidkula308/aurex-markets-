@@ -1,4 +1,5 @@
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { FormEvent } from "react";
 import { Activity, AlertCircle, ArrowDownToLine, ArrowLeftRight, ArrowUpRight, BadgeCheck, ChartNoAxesCombined, CheckCircle2, CircleHelp, CircleUserRound, CreditCard, Eye, EyeOff, Fingerprint, LayoutDashboard, LockKeyhole, LogOut, Menu, Plus, RefreshCw, ShieldCheck, UserRound, Wallet, X } from "lucide-react";
 import type { Session } from "@supabase/supabase-js";
 import type { Tables } from "./lib/database.types";
