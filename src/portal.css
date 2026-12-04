@@ -8,3 +8,10 @@
 .mobile-toggle,.sidebar-close,.mobile-scrim{display:none}
 
 @media(max-width:700px){.mobile-toggle,.sidebar-close,.mobile-scrim{display:block}}
+
+
+.leverage-selector{display:flex;flex-direction:column;gap:4px;min-width:112px;text-align:left}
+.leverage-selector span{font-size:8px;letter-spacing:.9px;color:#8597ab;font-weight:700}
+.leverage-selector select{height:35px;min-width:112px;border:1px solid #35475c;border-radius:6px;background:#0a1929;color:#e8edf5;padding:0 8px;font-size:10px;outline:none}
+.leverage-selector select:focus{border-color:#d7b978}
+@media(max-width:700px){.heading-buttons{flex-wrap:wrap}.leverage-selector{flex:1;min-width:95px}.leverage-selector select{width:100%;min-width:0}}
