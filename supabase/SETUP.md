@@ -31,7 +31,7 @@ The following migrations have already been applied to project `bumveqjwrzqsnaaxo
 Do not re-run these migrations manually against the same database. Review the migration history before any further schema change.
 
 ## Current safety boundaries
-- Customer account opening creates a pending standard USD account at 1:100 leverage.
+- Customer account opening creates a pending standard USD account with customer-selected leverage from 1:50 up to 1:2000. The broker must approve the account and the offered leverage.
 - Customer balances are read from the ledger balance RPC.
 - Customer browser sessions cannot write directly to ledger tables.
 - No system custody/cash ledger accounts are seeded.
