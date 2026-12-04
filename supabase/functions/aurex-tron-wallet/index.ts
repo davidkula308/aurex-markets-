@@ -43,7 +43,7 @@ Deno.serve(async (req: Request) => {
       const protectedKey=await encryptPrivateKey(generated.privateKey,encryptionKey);
       const {data:wallet,error:insertError}=await admin.from("crypto_wallets").insert({owner_user_id:user.id,network:"tron-nile",asset:"USDT",address:generated.address.base58,status:"testnet"}).select("id,network,asset,address,status,created_at").single();
       if(insertError) throw insertError;
-      const {error:keyError}=await admin.schema("private").from("crypto_wallet_key_material").insert({wallet_id:wallet.id,ciphertext:protectedKey.ciphertext,iv:protectedKey.iv,key_version:1});
+      const {error:keyError}=await admin.rpc("store_crypto_wallet_key",{p_wallet_id:wallet.id,p_ciphertext:protectedKey.ciphertext,p_iv:protectedKey.iv});
       if(keyError){await admin.from("crypto_wallets").delete().eq("id",wallet.id);throw keyError;}
       return json({wallet});
     }
