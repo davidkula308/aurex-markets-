@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   Activity, ArrowDownLeft, ArrowUpRight, Bell, ChevronDown, CircleDollarSign,
-  CreditCard, LayoutDashboard, LifeBuoy, LogOut, Menu, MoreHorizontal,
+  LayoutDashboard, LifeBuoy, Menu, MoreHorizontal,
   Search, Settings, ShieldCheck, Users, Wallet, X, CandlestickChart,
   Clock3, CheckCircle2, AlertCircle, ArrowRight, Plus, Eye, EyeOff
 } from "lucide-react";
