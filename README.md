@@ -6,7 +6,7 @@ Responsive Aurex Markets client portal built with React, TypeScript, Vite and Su
 - Supabase email/password registration, sign-in, sign-out and password reset.
 - Customer profile creation on signup through a database trigger.
 - Authenticated customer overview and profile editing.
-- Customer trading-account creation through a protected database RPC.
+- Customer trading-account creation through a protected database RPC, with selectable leverage from 1:50 to 1:2000.
 - Account list and balances calculated from the double-entry ledger.
 - Per-customer row-level access controls and server-side account ownership checks.
 - Responsive desktop and mobile client portal.
