@@ -1,31 +1,41 @@
-# Aurex Markets Supabase setup
+# Aurex Markets Supabase and hosting setup
 
-Project reference: `bumveqjwrzqsnaaxoygp`
+Project reference: `bumveqjwrzqsnaaxoygp`  
+Project URL: `https://bumveqjwrzqsnaaxoygp.supabase.co`
 
-Project URL:
-`https://bumveqjwrzqsnaaxoygp.supabase.co`
+## Frontend environment
+Set these variables in your hosting provider's environment settings and rebuild/redeploy:
 
-## 1. Configure the frontend
+- `VITE_SUPABASE_URL=https://bumveqjwrzqsnaaxoygp.supabase.co`
+- `VITE_SUPABASE_ANON_KEY=<Supabase publishable key>`
 
-1. In the Supabase dashboard, open **Project Settings → API** (or **API Keys**).
-2. Copy the **publishable key** (preferred) or legacy **anon** key.
-3. In the deployment environment, add:
-   - `VITE_SUPABASE_URL=https://bumveqjwrzqsnaaxoygp.supabase.co`
-   - `VITE_SUPABASE_ANON_KEY=<your publishable/anon key>`
-4. For local development, copy `.env.example` to `.env.local` and fill in the key.
+For local development, copy `.env.example` to `.env.local` and add the same values. The publishable key is designed for browser use. Never use the service-role key or a secret key in frontend code, GitHub, or a `VITE_` variable.
 
-The publishable/anon key is intended for browser use. Never put the service-role or secret key in frontend code, GitHub, or a VITE_ variable.
+## Supabase Auth configuration
+In Supabase Dashboard → Authentication → URL Configuration:
+1. Set the Site URL to the actual deployed Aurex client portal domain.
+2. Add the deployed domain as an allowed redirect URL.
+3. Add `http://localhost:5173/**` for local development.
+4. Keep email confirmation enabled for customer registrations.
+5. Configure a working SMTP provider before production; default test email delivery is not a production mail service.
 
-## 2. Apply the database migration
+The client supports email/password registration, sign-in, sign-out, email confirmation redirect, forgot-password email and password recovery completion.
 
-Review and apply the SQL migration in `supabase/migrations/` using the Supabase SQL Editor or Supabase CLI. Do not enable live deposits or withdrawals until the migration has been applied and tested.
+## Database
+The following migrations have already been applied to project `bumveqjwrzqsnaaxoygp` and the six application tables were verified with RLS enabled:
+- `20261204000100_accounts_and_ledger.sql`
+- `20261204000200_revoke_public_rls_auto_enable.sql`
+- `20261204000300_customer_auth_profile_maintenance.sql`
 
-## 3. Important current status
+Do not re-run these migrations manually against the same database. Review the migration history before any further schema change.
 
-- The project URL is configured in the example environment file.
-- The frontend Supabase client is scaffolded.
-- The database migration is committed but has not been applied to this Supabase project by this repository workflow.
-- No payment gateway, crypto custody, withdrawal execution, or MT5 server is connected yet.
-- Do not store private keys, service-role keys, exchange secrets, or wallet signing secrets in the browser.
+## Current safety boundaries
+- Customer account opening creates a pending standard USD account at 1:100 leverage.
+- Customer balances are read from the ledger balance RPC.
+- Customer browser sessions cannot write directly to ledger tables.
+- No system custody/cash ledger accounts are seeded.
+- Deposits and withdrawals are deliberately unavailable.
+- No MT5 Manager/API credentials or bridge are configured.
+- No admin account or admin role has been provisioned.
 
-Before handling real customer funds, add server-side Edge Functions, admin authorization, audit logging, reconciliation, withdrawal approvals, provider webhooks, and independent security review.
+Before handling real funds, implement and independently review server-side payment webhooks, custody controls, system ledger accounts, idempotent deposit/withdrawal workflows, approval and dual-control rules, reconciliation, KYC/AML and sanctions screening, audit logging, monitoring, backups and regulatory requirements.
