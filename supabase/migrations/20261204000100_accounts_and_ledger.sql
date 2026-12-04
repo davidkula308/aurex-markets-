@@ -316,6 +316,8 @@ grant update (legal_name, phone_e164, country_code) on public.customer_profiles 
 
 revoke all on function public.post_ledger_transaction(text,text,text,jsonb,jsonb) from public, anon, authenticated;
 grant execute on function public.post_ledger_transaction(text,text,text,jsonb,jsonb) to service_role;
+revoke all on function public.open_trading_account(text,char,integer) from public, anon;
+revoke all on function public.get_my_trading_account_balances() from public, anon;
 grant execute on function public.open_trading_account(text,char,integer) to authenticated;
 grant execute on function public.get_my_trading_account_balances() to authenticated;
 
